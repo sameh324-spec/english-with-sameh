@@ -283,7 +283,7 @@ function htmlPractice(){
   if(!s){ return '<div class="empty">خلص التمرين.</div>'; }
   return '<div class="screen">'
     + '<header class="lessonbar"><button class="iconbtn" id="pquit">✕</button>'
-    + '<div class="lessonbar-t"><b>تمرين النطق</b><span>'+(p.pos+1)+' / '+p.ids.length+'</span></div></header>'
+    + '<div class="lessonbar-t"><b>تمرين النطق</b><span>'+(p.pos+1)+' من '+p.ids.length+'</span></div></header>'
     + '<section class="card pcard">'
     + '<div class="eyebrow">عايز أقول</div>'
     + '<div class="arbig">'+esc(s.ar)+'</div>'
@@ -473,7 +473,7 @@ function htmlCards(){
   var last=view.ci===l.items.length-1;
   return '<div class="screen">'
     + '<header class="lessonbar"><button class="iconbtn" id="cback">→</button>'
-    + '<div class="lessonbar-t"><b>'+esc(l.title)+'</b><span>'+(view.ci+1)+' / '+l.items.length+'</span></div></header>'
+    + '<div class="lessonbar-t"><b>'+esc(l.title)+'</b><span>'+(view.ci+1)+' من '+l.items.length+'</span></div></header>'
     + '<div class="bar"><i style="width:'+Math.round((view.ci+1)/l.items.length*100)+'%"></i></div>'
     + (view.ci===0 && l.tip? '<div class="tip"><b>قاعدة سريعة:</b> '+esc(l.tip)+'</div>' : '')
     + '<section class="card wordcard">'
