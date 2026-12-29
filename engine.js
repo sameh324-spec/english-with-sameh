@@ -127,12 +127,13 @@ async function onlineTranslate(text){
 }
 
 async function translateAr(text){
-  const local=localTranslate(text);
-  if(local && local.conf==="high") return local;
+  const n=normAr(text);
+  if(AR_PHRASES[n]) return { en:AR_PHRASES[n], conf:"high", source:"local" };
   if(navigator.onLine!==false){
     const on=await onlineTranslate(text);
     if(on) return { en:on, conf:"high", source:"online" };
   }
+  const local=localTranslate(text);
   if(local) return local;
   return null;
 }
