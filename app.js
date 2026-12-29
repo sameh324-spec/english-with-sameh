@@ -68,7 +68,7 @@ function render(){
   var focus=(n!=='home'&&n!=='sentences'&&n!=='verbs');
   document.body.classList.toggle('focus',focus);
   if(n==='home'){ appEl.innerHTML=htmlHome(); bindHome(); }
-  else if(n==='sentences'){ appEl.innerHTML=htmlSentences(); }
+  else if(n==='sentences'){ appEl.innerHTML=htmlSentences(); bindSentences(); }
   else if(n==='verbs'){ appEl.innerHTML=htmlVerbs(); bindVerbs(); }
   else if(n==='verb'){ appEl.innerHTML=htmlVerb(); bindVerb(); }
   else if(n==='cards'){ appEl.innerHTML=htmlCards(); bindCards(); }
@@ -251,6 +251,19 @@ function htmlSentences(){
     + '</div></section>'
     + (list.length? rows : '<div class="empty">لسه مفيش جمل محفوظة.<br>اكتب اللي عايز تقوله من الرئيسية.</div>')
     + '<button class="btn ghost wide" id="toSay">+ اكتب جملة جديدة</button>';
+}
+
+function bindSentences(){
+  var all=document.getElementById('practiceAll');
+  if(all) all.onclick=function(){
+    var ids=S.sentences.filter(function(x){ return !x.mastered; }).map(function(x){ return x.id; });
+    startPractice(ids);
+  };
+  var s=document.getElementById('toSay');
+  if(s) s.onclick=function(){
+    go('home');
+    setTimeout(function(){ var t=document.getElementById('arInput'); if(t) t.focus(); },180);
+  };
 }
 
 function sentenceRow(s){
